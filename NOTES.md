@@ -1,0 +1,5 @@
+- **What broke:** `normalize_city()` was case-sensitive on `CITY_ALIASES`, `min_years()` picked `nums[-1]` (highest number instead of lowest), and `dedupe()` was case-sensitive without stripping URL tracking params.
+- **What changed (bugs):** Lowercased and trimmed input in `normalize_city()`, switched `min_years()` to `min(int(n) for n in nums)`, and updated `dedupe()` to compare lowercased `company`/`title`/`city` plus URLs stripped of `utm_*` and tracking query params.
+- **New backend functionality:** Added `search(jobs, city=None, role_contains=None, fresher_only=True)` in `jobfeed/feed.py` (with safe `posted_on` ISO date parsing and newest-first sorting) and exposed `GET /jobs` and `GET /health` in `app.py` with `requirements.txt` and expanded pytest coverage.
+- **Avoided / not implemented:** Skipped the frontend track, database storage, pagination, and rate limiting to keep the backend minimal and focused on the requested endpoints.
+- **Limitations:** Reads `data/jobs.json` from disk on each request, uses in-memory filtering, and is not deployed to a live cloud host in this environment (local-only unless deployed manually).
